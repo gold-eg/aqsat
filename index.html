@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0a0e">
-<title>أقساطي — كل أقساطك في مكان واحد</title>
-<meta name="description" content="تطبيق مجاني لمتابعة الأقساط: تعرف المستحق الشهر ده، الفاضل كله، وتاخد تنبيه قبل الميعاد. يعمل من غير إنترنت ومن غير حساب.">
+<title>أقساطي — برنامج حساب الأقساط ومتابعتها على الموبايل</title>
+<meta name="description" content="برنامج مجاني لحساب الأقساط ومتابعتها: تعرف المستحق عليك الشهر ده، والفاضل كله، وتاخد تنبيه قبل الميعاد. يشتغل من غير إنترنت ومن غير حساب، ويتحط على الموبايل.">
 <meta property="og:title" content="أقساطي — كل أقساطك في مكان واحد">
 <meta property="og:description" content="تطبيق مجاني لمتابعة الأقساط. يعمل من غير إنترنت ومن غير حساب.">
 <meta property="og:image" content="screenshot.png">
+<link rel="canonical" href="https://gold-eg.github.io/aqsat/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gold-eg.github.io/aqsat/">
+<meta property="og:locale" content="ar_EG">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -109,7 +113,27 @@
     footer{justify-content:center;text-align:center}
   }
   .adslot{margin:18px 0 6px;display:flex;align-items:center;justify-content:center;min-height:50px;overflow:hidden}
+  .seo{max-width:560px;margin:26px auto 6px;padding:6px 16px 4px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+  .seo h2{font-size:15px;margin:12px 0 6px;color:var(--gold)}
+  .seo details{border-top:1px solid var(--line);padding:10px 0}
+  .seo summary{font-size:13px;font-weight:700;color:var(--text);cursor:pointer;list-style:none}
+  .seo summary::-webkit-details-marker{display:none}
+  .seo summary::before{content:"+";color:var(--gold);margin-inline-end:7px;font-weight:800}
+  .seo details[open] summary::before{content:"−"}
+  .seo details p{font-size:12.5px;line-height:1.9;color:var(--muted);margin:8px 0 2px;padding-inline-start:18px}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"أقساطي","operatingSystem":"Android, iOS, Web","applicationCategory":"FinanceApplication","inLanguage":"ar","url":"https://gold-eg.github.io/aqsat/","description":"برنامج مجاني لحساب الأقساط ومتابعتها، يشتغل من غير إنترنت ومن غير حساب.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"إزاي أحسب أقساطي على التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"تكتب اسم الحاجة والمبلغ الكلي وعلى كام شهر وأول قسط امتى. التطبيق بيحسب القسط الشهري لوحده لو سيبته فاضي، وبيقولك المستحق عليك الشهر ده والفاضل كله."}},
+  {"@type":"Question","name":"التطبيق بفلوس؟","acceptedAnswer":{"@type":"Answer","text":"لأ، أقساطي مجاني بالكامل ومش محتاج تسجل حساب."}},
+  {"@type":"Question","name":"بيشتغل من غير إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. أقساطك بتتخزن على موبايلك نفسه، والتطبيق بيفتح ويشتغل من غير نت."}},
+  {"@type":"Question","name":"بياناتي بتروح فين؟","acceptedAnswer":{"@type":"Answer","text":"كل حاجة بتتخزن على جهازك. مفيش سيرفر بيستقبل أقساطك، وفي نسخة احتياطية تنزلها في ملف لو حبيت."}},
+  {"@type":"Question","name":"بياخد تنبيه قبل الميعاد؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، بينبهك قبل ميعاد القسط، وتقدر تحط التنبيه في تقويم موبايلك بضغطة."}}
+ ]}
+]}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -180,6 +204,14 @@
     <div class="step"><span class="n">3</span><span class="t">هتلاقي أيقونة أقساطي على شاشتك. افتحها زي أي تطبيق، واشتغل عليها من غير نت.</span></div>
   </section>
 
+  <section class="seo">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>إزاي أحسب أقساطي؟</summary><p>اكتب اسم الحاجة والمبلغ الكلي وعلى كام شهر وأول قسط امتى. التطبيق بيحسب القسط الشهري لوحده لو سيبته فاضي، وبيقولك المستحق عليك الشهر ده والفاضل كله.</p></details>
+    <details><summary>التطبيق بفلوس؟</summary><p>لأ، أقساطي مجاني بالكامل، ومن غير تسجيل حساب.</p></details>
+    <details><summary>بيشتغل من غير إنترنت؟</summary><p>أيوه. أقساطك بتتخزن على موبايلك نفسه، والتطبيق بيفتح ويشتغل من غير نت.</p></details>
+    <details><summary>بياناتي بتروح فين؟</summary><p>كل حاجة على جهازك. مفيش سيرفر بيستقبل أقساطك، وفي نسخة احتياطية تنزلها في ملف لو حبيت.</p></details>
+  </section>
+
     <div class="adslot">
 <script>
   atOptions = {
@@ -198,7 +230,7 @@
       <b>أقساطي</b> · تطبيق مجاني لمتابعة الأقساط · مفيش حسابات ومفيش سيرفر<br>
       بياناتك محفوظة على موبايلك، وانت اللي بتاخد نسخة احتياطية.
     </div>
-    <div class="badge">النسخة 6.2</div>
+    <div class="badge">النسخة 6.4</div>
   </footer>
 
 </div>

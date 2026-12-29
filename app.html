@@ -784,7 +784,7 @@
 
   var LS = "aqsati.v5";
   var LS_OLD = "aqsati.v1";
-  var VERSION = "6.3";
+  var VERSION = "6.4";
 
   /* ---------------- العملات ---------------- */
   var CURS = [
@@ -2165,7 +2165,7 @@
     x.fillText(t("shareCardCta"), W / 2, 1150);
     if(link){
       x.fillStyle = "#d9b34a"; x.font = "700 28px " + F;
-      x.fillText(link, W / 2, 1204);
+      x.fillText("https://" + link, W / 2, 1204);
     }
     x.fillStyle = "rgba(217,179,74,.35)"; x.fillRect(440, 1244, 200, 2);
   }
@@ -2196,7 +2196,9 @@
           toast(t("shareDone"));
         };
         if(file && navigator.canShare && navigator.share && navigator.canShare({ files:[file] })){
-          navigator.share({ files:[file], text:t("shareCardCta") })
+          var shareUrl = linkOf();
+          var shareText = t("shareCardCta") + (shareUrl ? "\nhttps://" + shareUrl : "");
+          navigator.share({ files:[file], text:shareText })
             .then(function(){ if(el.shareSheet) el.shareSheet.classList.remove("on"); })
             .catch(function(){ fallback(); });
           return;
