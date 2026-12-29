@@ -119,7 +119,7 @@
   .stat .sub{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.6}
   .stat.full{grid-column:1/-1}
   .stat.full .v{color:var(--gold-txt)}
-  .stats[hidden],.sec-head[hidden],.ad-slot[hidden]{display:none}
+  .stats[hidden],.sec-head[hidden],.ad-wrap[hidden]{display:none}
   /* ============ الفاضل على كل جهة ============ */
   .prov-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px 4px;margin-top:10px}
   .prov-box[hidden]{display:none}
@@ -131,11 +131,12 @@
   .prov-row.more{color:var(--muted);font-size:11.5px}
 
   /* ============ مساحة إعلان (فاضية عن قصد) ============ */
-  .ad-slot{
-    margin:14px 0 4px;border:1px dashed var(--gold-line);border-radius:14px;
-    background:var(--gold-soft2);min-height:60px;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.4px;
-  }
+  /* إعلان صغير في الآخر: مقفول في الأول، وبيتفتح بس لما يتحمّل فعلاً */
+  .ad-wrap{height:0;overflow:hidden;opacity:0;margin:0;border-radius:14px;transition:opacity .2s}
+  .ad-wrap.on{height:auto;opacity:1;margin:16px 0 2px}
+  .ad-wrap iframe,.ad-wrap img,.ad-wrap ins,.ad-wrap video{max-width:100%!important;display:block;margin:0 auto;border:0;border-radius:12px}
+  .ad-wrap[hidden]{display:none}
+  .ad-holder{padding-top:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
   /* ============ عنوان القسم ============ */
   .sec-head{display:flex;align-items:center;justify-content:space-between;padding:18px 3px 9px}
@@ -454,9 +455,6 @@
     <div id="provRows"></div>
   </div>
 
-  <!-- مساحة إعلان، فاضية عن قصد. التفاصيل في الـ README. -->
-  <div class="ad-slot" id="adSlot" data-i18n="adSpace">مساحة إعلان</div>
-
   <div class="sec-head" id="secHead">
     <h2 data-i18n="secItems">الأقساط</h2>
     <span id="cnt"></span>
@@ -473,6 +471,7 @@
     <button class="btn-ghost" id="addEmpty" data-i18n="addFirst">ضيف أول قسط</button>
     <button class="tiny-link" id="demoBtn" data-i18n="seeExample">شوف مثال جاهز الأول</button>
   </div>
+
 </div>
 
 <!-- ===================== شاشة الإضافة / التعديل ===================== -->
@@ -680,6 +679,7 @@
         <span class="rt"><span data-i18n="resetBtn">امسح كل الأقساط</span><span class="rs" data-i18n="resetSub">مش بيرجع بعد كده، اعمل نسخة الأول.</span></span>
       </button>
       <div class="ver" id="ver"></div>
+      <div class="ver" id="adState"></div>
     </div>
   </div>
 </div>
@@ -779,8 +779,7 @@
 
   var LS = "aqsati.v5";
   var LS_OLD = "aqsati.v1";
-  var VERSION = "6.0";
-  var AD_SLOT_READY = false; /* خليها true لما تحط كود الإعلان جوه #adSlot */
+  var VERSION = "6.1";
 
   /* ---------------- العملات ---------------- */
   var CURS = [
@@ -898,7 +897,7 @@
       replaceAll:"استبدل الكل", addOnly:"ضيف الجديد بس", cancel:"إلغاء",
       importInfo:"الملف فيه {n} قسط. عندك دلوقتي {m}.", importBad:"الملف ده مش نسخة من أقساطي، أو فيه حاجة ناقصة.",
       importDone:"رجعت {n} قسط من النسخة.", importMergeDone:"اتضاف {n} قسط جديد من النسخة.",
-      about:"عن التطبيق", aboutHint:"أقساطي شغال من غير إنترنت ومن غير حساب. مفيش حاجة بتطلع من موبايلك.",
+      about:"عن التطبيق", aboutHint:"أقساطي شغال من غير إنترنت ومن غير حساب. أقساطك محفوظة على موبايلك، ومفيش حاجة بتطلع منه. في إعلان صغير في آخر الصفحة بيساعد التطبيق يفضل مجاني.",
       showIntro:"شوف الشرح تاني", resetBtn:"امسح كل الأقساط", resetSub:"مش بيرجع بعد كده، اعمل نسخة الأول.",
       confirmReset:"هتمسح كل الأقساط من الموبايل. متأكد؟", resetDone:"اتمسح كله.",
       addToCalendar:"حط التنبيه في تقويم موبايلك",
@@ -979,7 +978,7 @@
       replaceAll:"Replace everything", addOnly:"Add new only", cancel:"Cancel",
       importInfo:"The file has {n} installments. You currently have {m}.", importBad:"That file isn't an Aqsati backup, or something is missing.",
       importDone:"Restored {n} installments.", importMergeDone:"Added {n} new installments.",
-      about:"About", aboutHint:"Aqsati works offline with no account. Nothing leaves your phone.",
+      about:"About", aboutHint:"Aqsati works offline with no account. Your installments stay on your phone. A small ad at the bottom keeps the app free.",
       showIntro:"Show the intro again", resetBtn:"Delete all installments", resetSub:"This can't be undone, make a backup first.",
       confirmReset:"This deletes every installment on this phone. Sure?", resetDone:"All cleared.",
       addToCalendar:"Put the reminder in your phone calendar",
@@ -1446,7 +1445,7 @@
     el.empty.hidden = !none;
     el.statsWrap.hidden = none;
     el.secHead.hidden = none;
-    el.adSlot.hidden = none;
+    syncAd(); /* الإعلان بيظهر بس لما يبقى فيه أقساط */
     el.cnt.textContent = none ? "" : itemsTxt(state.items.length);
     el.list.innerHTML = "";
     if(none) return;
@@ -2243,6 +2242,98 @@
     toast(iOS ? t("installIos") : t("installNo"));
   }
 
+  /* =========================================================
+     الإعلان الصغير في آخر الصفحة (Adsterra Native Banner)
+     القالب مقفول. بيتفتح بس لو الإعلان اتحمّل فعلاً، وبس لما
+     يبقى فيه أقساط، وبس لما مفيش شاشة إضافة/تعديل مفتوحة.
+     لو مفيش نت أو الإعلان ما وصلش: مفيش صندوق فاضي ومفيش زحزحة.
+     ========================================================= */
+  var adPoll = null, adFilledNow = false, adStopped = false;
+
+  function adHasContent(){
+    var w = el.adSlot;
+    if(!w) return false;
+    var kids = w.children;
+    for(var i = 0; i < kids.length; i++){
+      var k = kids[i];
+      if(k.tagName === "SCRIPT" || k.tagName === "STYLE") continue;
+      if((k.offsetHeight || 0) >= 15 || (k.offsetWidth || 0) >= 60) return true;
+    }
+    return false;
+  }
+
+  function adBlocked(){
+    if(!state.items.length) return true;                      /* لسه مفيش أقساط */
+    if(document.querySelector && document.querySelector(".sheet.on")) return true;  /* بيضيف أو بيعدل */
+    if(navigator.onLine === false) return true;               /* مفيش نت */
+    return false;
+  }
+
+  function adStatusText(){
+    if(!adFilledNow){
+      return adStopped
+        ? (isAr() ? "الإعلان: مش ظاهر (مفيش نت، أو الشبكة ما ملأتش)" : "Ad: not showing (offline, or no fill)")
+        : (isAr() ? "الإعلان: بيتحمّل…" : "Ad: loading…");
+    }
+    if(navigator.onLine === false) return isAr() ? "الإعلان: متوقف (مفيش نت)" : "Ad: paused (offline)";
+    return isAr() ? "الإعلان: ظاهر" : "Ad: showing";
+  }
+
+  function syncAd(){
+    var w = el.adSlot;
+    if(!w) return;
+    var show = adFilledNow && !adBlocked();
+    if(w.classList.contains("on") !== show){
+      w.classList.toggle("on", show);
+      w.setAttribute("aria-hidden", show ? "false" : "true");
+    }
+    if(el.adState) el.adState.textContent = adStatusText();
+  }
+
+  function findAd(){
+    if(el.adSlot){ watchAd(); return; }
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      var w = document.getElementById("adSlot");
+      if(w){
+        clearInterval(iv);
+        el.adSlot = w;
+        el.adState = el.adState || document.getElementById("adState");
+        watchAd();
+        return;
+      }
+      if(tries >= 100) clearInterval(iv);   /* 20 ثانية وبعدها بنسيبها */
+    }, 200);
+  }
+
+  function watchAd(){
+    var w = el.adSlot;
+    if(!w) return;
+    var ticks = 0;
+    if(adPoll){ clearInterval(adPoll); adPoll = null; }
+    adPoll = setInterval(function(){
+      ticks++;
+      if(adHasContent()){
+        adFilledNow = true;
+        clearInterval(adPoll); adPoll = null;
+        syncAd();
+        return;
+      }
+      if(ticks >= 48){ adStopped = true; clearInterval(adPoll); adPoll = null; syncAd(); }  /* 12 ثانية وبعدها بنسيبها مقفولة */
+    }, 250);
+
+    /* أي شاشة بتتفتح أو بتتقفل */
+    if(window.MutationObserver && document.querySelectorAll){
+      var mo = new MutationObserver(function(){ syncAd(); });
+      var sheets = document.querySelectorAll(".sheet");
+      for(var i = 0; i < sheets.length; i++) mo.observe(sheets[i], { attributes:true, attributeFilter:["class"] });
+    }
+    window.addEventListener("online", syncAd);
+    window.addEventListener("offline", syncAd);
+    document.addEventListener("visibilitychange", syncAd);
+  }
+
   function registerSW(){
     try{
       if(!("serviceWorker" in navigator)) return;
@@ -2370,7 +2461,7 @@
       fProv:$("fProv"), provBtn:$("provBtn"), provTxt:$("provTxt"), provBadge:$("provBadge"),
       provBox:$("provBox"), provRows:$("provRows"),
       picker:$("picker"), pickClose:$("pickClose"), pickQ:$("pickQ"), pickList:$("pickList"), pickNew:$("pickNew"),
-      delBtn:$("delBtn"), saveBtn:$("saveBtn"), toast:$("toast"), adSlot:$("adSlot"),
+      delBtn:$("delBtn"), saveBtn:$("saveBtn"), toast:$("toast"), adSlot:$("adSlot"), adState:$("adState"),
       statsWrap:$("statsWrap"), secHead:$("secHead"), settings:$("settings"), fileIn:$("fileIn"),
       chartBox:$("chartBox"), chBars:$("chBars"), chMax:$("chMax"),
       shareSheet:$("shareSheet"), histWrap:$("histWrap")
@@ -2632,20 +2723,28 @@
     bindInstall();
     registerSW();
 
-    if(AD_SLOT_READY){
-      el.adSlot.textContent = "";
-      el.adSlot.style.minHeight = "0";
-      el.adSlot.style.border = "0";
-      el.adSlot.style.background = "transparent";
-    }
+    findAd();
 
     if(!S.seen) showWelcome();
     else runNotify();
   }
 
-  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  /* بنشغّل التطبيق على طول: كل عناصره متقريّة قبله في الصفحة.
+     مش بنستنى DOMContentLoaded عن قصد، عشان لو سيرفر الإعلان
+     اتأخر، التطبيق يفتح الأول وميستناش. */
+  boot();
 })();
-</script>
+</script><!-- ============================================================
+     إعلان صغير في آخر الصفحة — Adsterra Native Banner
+     نفس الوحدة اللي في تطبيق المهرجان (unit 33100242).
+     مكانه بعد سكريبت التطبيق عن قصد: لو سيرفر الإعلان اتأخر،
+     التطبيق بيفتح الأول ومش بيستنى الإعلان.
+     القالب مقفول، وبيتفتح بس لو الإعلان اتحمّل فعلاً.
+     لو مفيش نت، أو الإعلان ما وصلش، أو مفيش أقساط، أو فيه شاشة
+     إضافة مفتوحة: بيفضل مقفول والصفحة زي ما هي بالظبط.
+     ============================================================ -->
+<div class="app ad-holder">
+  <div class="ad-wrap" id="adSlot" aria-hidden="true"><script data-cfasync="false" src="https://bauval.org/14/cd9034d870b94505d29bae9c00cdb017"></script></div>
+</div>
 </body>
 </html>
