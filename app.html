@@ -1293,7 +1293,10 @@
     return Math.round(interest / orig * 1000) / 10;
   }
   function pctTxt(p){
-    return (Math.abs(p - Math.round(p)) < 0.05 ? String(Math.round(p)) : p.toFixed(1)) + "%";
+    var num = (Math.abs(p - Math.round(p)) < 0.05 ? String(Math.round(p)) : p.toFixed(1));
+    /* علامة النسبة لازم تفضل جنب الرقم مهما كان اتجاه السطر:
+       LRI قبل الرقم و PDI بعده بيعزلوا الجزء ده كسياق إنجليزي */
+    return "\u2066" + num + "%" + "\u2069";
   }
 
   function totals(){
