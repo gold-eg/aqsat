@@ -1,6 +1,6 @@
 /* أقساطي — Service Worker
    بيخلي التطبيق يفتح من غير إنترنت، وبيجيب أي تحديث أول ما يكون فيه نت. */
-var CACHE = "aqsati-v62";
+var CACHE = "aqsati-v63";
 var ASSETS = [
   "./app.html",
   "./manifest.webmanifest",

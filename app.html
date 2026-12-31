@@ -15,6 +15,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="أقساطي — تابع أقساطك، مواعيدها، والفاضل عليك. يعمل بدون إنترنت.">
+<meta property="og:title" content="أقساطي — كل أقساطك في مكان واحد">
+<meta property="og:description" content="تطبيق مجاني لمتابعة الأقساط. يعمل من غير إنترنت ومن غير حساب.">
+<meta property="og:image" content="https://gold-eg.github.io/aqsat/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أقساطي — كل أقساطك في مكان واحد">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gold-eg.github.io/aqsat/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gold-eg.github.io/aqsat/share.png">
 <title>أقساطي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23d9b34a'/%3E%3Cpath d='M7 5h7l3 3v11H7z' fill='%231a1405'/%3E%3Cpath d='M9.5 11h5M9.5 14h5M9.5 17h3' stroke='%23d9b34a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -744,6 +755,10 @@
       <span class="ri"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 3.6C19 16.4 12 21 12 21z"/></svg></span>
       <span class="rt"><span data-i18n="shareNoNumbers">صورة من غير أرقامي</span><span class="rs" data-i18n="shareNoNumbersSub">دعوة للتطبيق من غير أي مبالغ.</span></span>
     </button>
+    <button class="row-btn" id="shareLink" type="button">
+      <span class="ri"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+      <span class="rt"><span data-i18n="shareLink">ابعت لينك التطبيق</span><span class="rs" data-i18n="shareLinkSub">لينك بس من غير صورة، يبان معاه كارت التطبيق.</span></span>
+    </button>
     <div class="note" data-i18n="shareNote">الصورة بتتعمل على موبايلك. مفيش حاجة بتطلع لأي مكان غير لما انت تبعتها.</div>
   </div>
 </div>
@@ -938,13 +953,15 @@
       installDone:"تمام، التطبيق اتثبت.", installIos:"على الآيفون: زرار المشاركة في سفاري، وبعدين «إضافة إلى الشاشة الرئيسية».",
       installNo:"المتصفح ده مش بيدعم التثبيت من هنا. من قايمة كروم: «إضافة إلى الشاشة الرئيسية».",
       shareBtn:"شارك صورة على واتساب", shareSub2:"صورة جاهزة فيها ملخصك، أو دعوة لأصحابك.",
+      shareLink:"ابعت لينك التطبيق", shareLinkSub:"لينك بس من غير صورة، يبان معاه كارت التطبيق.",
+      shareLinkMsg:"جرّب أقساطي: كل أقساطك في مكان واحد، يقولك الشهر ده عليك كام، والفاضل كله، ومجاني ومن غير حساب.",
       csvBtn:"نزّل جدول Excel (CSV)", csvSub:"كل أقساطك ودفعاتك في جدول.",
       csvDone:"نزل الجدول، هيفتح في إكسل.", csvEmpty:"مفيش أقساط أعملها جدول.",
       chartTitle:"الشهور الجاية", chartTop:"أعلى شهر: {amt}",
       historyTitle:"سجل الدفعات", historyNote:"الدفعات القديمة تواريخها محسوبة من مواعيد الأقساط.",
       histEmpty:"لسه مدفعتش ولا قسط.", histRow:"قسط {n} من {m}", histPaid:"دفعته {date}",
       doneLineDate:"خلص في {date}",
-      shareTitle:"شارك", shareSub:"صورة جاهزة تبعتها على واتساب أو فيسبوك.",
+      shareTitle:"شارك", shareSub:"صورة جاهزة أو لينك، تبعتها على واتساب أو فيسبوك.",
       shareWithNumbers:"صورة فيها أرقامي", shareWithNumbersSub:"ملخص أقساطك: الفاضل، الشهر ده، وعدد الأقساط.",
       shareNoNumbers:"صورة من غير أرقامي", shareNoNumbersSub:"دعوة للتطبيق من غير أي مبالغ.",
       shareNote:"الصورة بتتعمل على موبايلك. مفيش حاجة بتطلع لأي مكان غير لما انت تبعتها.",
@@ -1019,13 +1036,15 @@
       installDone:"Installed.", installIos:"On iPhone: tap Share in Safari, then Add to Home Screen.",
       installNo:"This browser can't install from here. Use Chrome's menu, then Add to Home screen.",
       shareBtn:"Share an image on WhatsApp", shareSub2:"A ready-made card with your summary, or an invite.",
+      shareLink:"Send the app link", shareLinkSub:"Just the link, no image. The app card shows up with it.",
+      shareLinkMsg:"Try Aqsati: all your installments in one place. It tells you what this month costs and what is left, free and with no account.",
       csvBtn:"Download a spreadsheet (CSV)", csvSub:"Every installment and payment in a table.",
       csvDone:"Spreadsheet downloaded, it opens in Excel.", csvEmpty:"No installments to export.",
       chartTitle:"Next 12 months", chartTop:"Biggest month: {amt}",
       historyTitle:"Payment history", historyNote:"Older dates were worked out from the due dates.",
       histEmpty:"No payments logged yet.", histRow:"Payment {n} of {m}", histPaid:"paid {date}",
       doneLineDate:"Paid off {date}",
-      shareTitle:"Share", shareSub:"A ready-made image for WhatsApp or Facebook.",
+      shareTitle:"Share", shareSub:"A ready-made image or a link, for WhatsApp or Facebook.",
       shareWithNumbers:"Image with my numbers", shareWithNumbersSub:"Your summary: left, this month, and how many.",
       shareNoNumbers:"Image without numbers", shareNoNumbersSub:"An invite to the app, no amounts.",
       shareNote:"The image is made on your phone. Nothing leaves it until you send it.",
@@ -2186,6 +2205,18 @@
     return c;
   }
 
+  function shareAppLink(){
+    var url = "https://gold-eg.github.io/aqsat/";
+    var text = t("shareLinkMsg") + "\n" + url;
+    var close = function(){ if(el.shareSheet) el.shareSheet.classList.remove("on"); };
+    if(navigator.share){
+      navigator.share({ text:text }).then(close).catch(function(){});
+    }else{
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      close();
+    }
+  }
+
   function shareCard(withNumbers){
     var go = function(){
       var canvas = buildCard(withNumbers);
@@ -2573,6 +2604,7 @@
 
     /* المشاركة والجدول والتثبيت */
     $("shareBtn").addEventListener("click", function(){ el.shareSheet.classList.add("on"); el.shareSheet.scrollTop = 0; });
+    $("shareLink").addEventListener("click", function(){ shareAppLink(); });
     $("shareClose").addEventListener("click", function(){ el.shareSheet.classList.remove("on"); });
     $("shareNums").addEventListener("click", function(){ shareCard(true); });
     $("shareNoNums").addEventListener("click", function(){ shareCard(false); });
